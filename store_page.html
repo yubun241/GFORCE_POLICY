@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G FORCE — 藤井工藝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #030604;
+  --green: #4ade80;
+  --green-bright: #a0ffbe;
+  --green-dim: #1f4d3a;
+  --green-mid: #2a6a4f;
+  --yellow: #fbbf24;
+  --text: #d1fae5;
+  --text-dim: #6b7c75;
+  --border: #1f4d3a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  overflow-x: hidden;
+}
+
+/* グリッド背景 */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* スキャンライン */
+body::after {
+  content:''; position:fixed; left:0; right:0; height:80px;
+  background: linear-gradient(transparent, rgba(74,222,128,0.03), transparent);
+  animation: scan 6s linear infinite; pointer-events:none; z-index:0;
+}
+@keyframes scan { from{top:-80px} to{top:100vh} }
+
+.wrap { position:relative; z-index:1; max-width:840px; margin:0 auto; padding:0 20px; }
+
+/* ===== ヘッダー ===== */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0 20px;
+}
+.header-inner {
+  display: flex; align-items:center; justify-content:space-between;
+}
+.logo {
+  font-family: 'Rajdhani', sans-serif; font-weight:700;
+  font-size: 32px; letter-spacing: 8px;
+  color: var(--green-bright);
+  text-shadow: 0 0 20px rgba(160,255,190,0.4);
+}
+.logo span { color: var(--green-dim); font-size:12px; letter-spacing:3px; display:block; margin-top:-4px; }
+.lang-btn {
+  display:flex; gap:8px;
+}
+.lang-btn a {
+  font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:2px;
+  color:var(--text-dim); text-decoration:none; padding:4px 10px;
+  border:1px solid var(--border); transition:all 0.2s;
+}
+.lang-btn a:hover, .lang-btn a.active { color:var(--green); border-color:var(--green-mid); }
+
+/* ===== ヒーロー ===== */
+.hero {
+  padding: 60px 0 50px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.hero-icon {
+  width:90px; height:90px; margin:0 auto 28px;
+  position:relative; display:flex; align-items:center; justify-content:center;
+}
+.hero-icon svg { width:100%; height:100%; animation: rot 10s linear infinite; }
+@keyframes rot { to { transform:rotate(360deg); } }
+.hero-icon-center {
+  position:absolute; font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:24px; color:var(--green); letter-spacing:2px;
+  text-shadow: 0 0 12px rgba(74,222,128,0.8);
+}
+.hero h1 {
+  font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:clamp(40px,8vw,72px); letter-spacing:12px;
+  color:var(--green-bright);
+  text-shadow: 0 0 30px rgba(160,255,190,0.3);
+  margin-bottom:10px;
+}
+.hero-sub {
+  font-family:'Share Tech Mono',monospace; font-size:13px;
+  color:var(--text-dim); letter-spacing:4px; margin-bottom:6px;
+}
+.hero-brand {
+  font-size:15px; color:var(--text-dim); letter-spacing:4px; margin-bottom:32px;
+}
+.hero-badge {
+  display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:center;
+}
+.badge {
+  font-family:'Share Tech Mono',monospace; font-size:11px;
+  padding:4px 12px; border:1px solid var(--green-dim);
+  color:var(--green); letter-spacing:2px;
+}
+
+/* ===== タブ切り替え ===== */
+.tab-wrap {
+  display:flex; border-bottom:1px solid var(--border); margin-top:40px;
+}
+.tab {
+  font-family:'Share Tech Mono',monospace; font-size:12px; letter-spacing:3px;
+  padding:12px 24px; cursor:pointer; color:var(--text-dim);
+  border-bottom:2px solid transparent; transition:all 0.2s;
+  background:none; border-top:none; border-left:none; border-right:none;
+}
+.tab.active { color:var(--green); border-bottom-color:var(--green); }
+.tab-content { display:none; padding-top:8px; }
+.tab-content.active { display:block; }
+
+/* ===== セクション ===== */
+.section { padding:32px 0; border-bottom:1px solid var(--border); }
+.section:last-child { border-bottom:none; }
+.section-label {
+  font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:4px;
+  color:var(--green); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.section-label::after {
+  content:''; flex:1; height:1px; background:var(--border);
+}
+.section h2 {
+  font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:22px; letter-spacing:3px; color:var(--green-bright); margin-bottom:10px;
+}
+.section p, .section li {
+  font-size:14px; line-height:2; color:var(--text-dim); letter-spacing:0.5px;
+}
+.section ul { list-style:none; padding:0; }
+.section ul li { padding:6px 0; border-bottom:1px solid rgba(31,77,58,0.4); }
+.section ul li:last-child { border:none; }
+.section ul li::before { content:'▶  '; color:var(--green); font-size:10px; }
+
+/* 機能グリッド */
+.feature-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;
+}
+@media(max-width:600px){ .feature-grid{ grid-template-columns:1fr; } }
+.feature-card {
+  border:1px solid var(--border); padding:16px;
+  background:rgba(12,22,16,0.6);
+}
+.feature-card .fc-label {
+  font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:2px;
+  color:var(--green); margin-bottom:6px;
+}
+.feature-card .fc-title {
+  font-family:'Rajdhani',sans-serif; font-weight:700;
+  font-size:16px; color:var(--text); margin-bottom:6px;
+}
+.feature-card p { font-size:12px; line-height:1.8; color:var(--text-dim); }
+
+/* 警告ボックス */
+.warn-box {
+  border:1px solid var(--yellow); padding:20px;
+  background:rgba(251,191,36,0.04); margin-top:12px;
+}
+.warn-box p { color:var(--text); font-size:13px; line-height:2; }
+.warn-box strong { color:var(--yellow); }
+
+/* コピー用テキストボックス */
+.copy-box {
+  background:rgba(12,22,16,0.8); border:1px solid var(--border);
+  padding:20px; margin-top:12px; position:relative;
+}
+.copy-box pre {
+  font-family:'Share Tech Mono',monospace; font-size:12px;
+  line-height:1.9; color:var(--text-dim); white-space:pre-wrap;
+  word-break:break-word;
+}
+.copy-btn {
+  position:absolute; top:10px; right:10px;
+  font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:2px;
+  padding:4px 10px; border:1px solid var(--green-mid);
+  color:var(--green); background:transparent; cursor:pointer;
+  transition:all 0.2s;
+}
+.copy-btn:hover { background:rgba(74,222,128,0.1); }
+
+/* フッター */
+footer {
+  padding:40px 0; text-align:center;
+  border-top:1px solid var(--border); margin-top:20px;
+}
+footer p { font-family:'Share Tech Mono',monospace; font-size:11px; color:var(--text-dim); letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">G FORCE<span>藤井工藝 / FUJII KOUGEI</span></div>
+      <div class="lang-btn">
+        <a href="#" class="active" onclick="showLang('ja',this)">JA</a>
+        <a href="#" onclick="showLang('en',this)">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div class="hero-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" stroke="#1f4d3a" stroke-width="1"/>
+        <circle cx="50" cy="50" r="46" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="8 4"/>
+        <circle cx="50" cy="50" r="34" stroke="#2a6a4f" stroke-width="1"/>
+        <circle cx="50" cy="50" r="20" stroke="#4ade80" stroke-width="1"/>
+      </svg>
+      <div class="hero-icon-center">G</div>
+    </div>
+    <h1>G FORCE</h1>
+    <div class="hero-sub">REAL-TIME G-FORCE VISUALIZER</div>
+    <div class="hero-brand">藤井工藝 / FUJII KOUGEI</div>
+    <div class="hero-badge">
+      <span class="badge">VER. 1.0.0</span>
+      <span class="badge">Android</span>
+      <span class="badge">NO ADS</span>
+      <span class="badge">FREE</span>
+    </div>
+  </div>
+
+  <!-- タブ -->
+  <div class="tab-wrap">
+    <button class="tab active" onclick="showTab('store',this)">STORE LISTING</button>
+    <button class="tab" onclick="showTab('privacy',this)">PRIVACY POLICY</button>
+  </div>
+
+  <!-- ストアリスティング -->
+  <div id="tab-store" class="tab-content active">
+
+    <!-- 日本語 -->
+    <div id="lang-ja" class="lang-block">
+
+      <div class="section">
+        <div class="section-label">SHORT DESCRIPTION / 短い説明</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>スポーツ走行向けGメーター。加速度センサーとGPSでG値と速度をリアルタイム表示。</pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">FULL DESCRIPTION / 詳細な説明</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>G FORCE — スポーツドライビング向けGメーター
+藤井工藝
+
+スマートフォンの加速度センサーを使って、走行中のG値をリアルタイムで
+レーダー画面に表示するドライビングツールです。
+
+■ 主な機能
+
+リアルタイムGメーター
+コーナリングや加減速のG値を画面上のレーダーに表示します。
+走行中の最大G値を記録し、発生した方向も確認できます。
+
+GPS速度表示
+現在の走行速度をリアルタイムで表示します。
+
+アラート機能
+任意のG値でアラートを設定できます。
+設定値を超えると警告音と振動でお知らせします。
+
+走行データの記録
+走行中のデータをCSV形式でスマートフォンに保存できます。
+記録したデータは後から確認・ダウンロードが可能です。
+
+■ こんな方に
+・サーキット走行を楽しむ方
+・ドライビングスキルを向上させたい方
+・走行データを手軽に記録したい方
+
+■ ご注意
+走行中の操作は危険です。設定は必ず停車中に行ってください。
+収集したデータはお使いの端末にのみ保存されます。
+外部サーバーへの送信やデータの共有は一切行いません。</pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">RELEASE NOTES / リリースノート</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>■ 初回リリース（v1.0.0）
+
+・リアルタイムGメーター（HUD風レーダー表示）
+・GPS速度計
+・アラート閾値設定（0.1G刻み）
+・可視化レンジ変更（1.0〜5.0G）
+・走行データCSV保存
+・設定の自動記憶</pre>
+        </div>
+      </div>
+
+    </div><!-- /lang-ja -->
+
+    <!-- English -->
+    <div id="lang-en" class="lang-block" style="display:none">
+
+      <div class="section">
+        <div class="section-label">SHORT DESCRIPTION</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>G-force meter for sports driving. Displays real-time G and GPS speed on a radar screen.</pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">FULL DESCRIPTION</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>G FORCE — G-Force Meter for Sports Driving
+by Fujii Kougei
+
+A driving tool that displays real-time G-force on a radar screen
+using your smartphone's built-in accelerometer.
+
+FEATURES
+
+Real-Time G-Force Display
+Shows lateral and longitudinal G-force on a radar display.
+Tracks peak G value and direction during your drive.
+
+GPS Speed Display
+Shows your current driving speed in real time.
+
+Alert Function
+Set a custom G-force alert threshold.
+Alerts you with sound and vibration when the value is exceeded.
+
+Drive Data Recording
+Records driving data to your smartphone in CSV format.
+Saved data can be reviewed and downloaded at any time.
+
+IDEAL FOR
+- Drivers who enjoy circuit and sports driving
+- Anyone looking to improve their driving skills
+- Drivers who want a simple way to log G-force data
+
+IMPORTANT NOTICE
+Never operate this app while driving.
+All settings must be configured before driving.
+All recorded data is stored only on your device.
+No data is transmitted to external servers or shared with third parties.</pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">RELEASE NOTES</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>■ Initial Release (v1.0.0)
+
+· Real-time G-force meter (HUD-style radar display)
+· GPS speedometer
+· Adjustable alert threshold (0.1G increments)
+· Visualization range selector (1.0 to 5.0G)
+· Drive data CSV export
+· Settings auto-save</pre>
+        </div>
+      </div>
+
+    </div><!-- /lang-en -->
+  </div><!-- /tab-store -->
+
+  <!-- プライバシーポリシー -->
+  <div id="tab-privacy" class="tab-content">
+
+    <div id="lang-ja-privacy" class="lang-block">
+      <div class="section">
+        <div class="section-label">PRIVACY POLICY / プライバシーポリシー</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>プライバシーポリシー — G FORCE
+藤井工藝
+
+最終更新: 2026年5月
+
+■ 収集する情報
+
+本アプリは以下のデータを使用します。
+
+・加速度センサーデータ（G値）
+　端末内でのみ処理されます。外部への送信は行いません。
+
+・GPS位置情報・速度情報
+　走行データとして端末内に保存されます。外部への送信は行いません。
+
+■ データの保存・利用
+
+収集したすべてのデータはお使いの端末内にのみ保存されます。
+外部サーバーへの送信、第三者への提供、広告目的での利用は
+一切行いません。
+
+■ データの削除
+
+アプリのデータをクリアすることで、保存された走行データは
+すべて削除されます。
+
+■ 広告・課金
+
+本アプリは広告表示および課金機能を一切含みません。
+
+■ お問い合わせ
+
+ご不明な点はGitHubリポジトリよりお問い合わせください。
+https://github.com/yubun241/GForce</pre>
+        </div>
+      </div>
+    </div>
+
+    <div id="lang-en-privacy" class="lang-block" style="display:none">
+      <div class="section">
+        <div class="section-label">PRIVACY POLICY</div>
+        <div class="copy-box">
+          <button class="copy-btn" onclick="copyText(this)">COPY</button>
+          <pre>Privacy Policy — G FORCE
+Fujii Kougei
+
+Last updated: May 2026
+
+INFORMATION WE COLLECT
+
+This app uses the following data:
+
+· Accelerometer data (G-force values)
+  Processed on-device only. Never transmitted externally.
+
+· GPS location and speed data
+  Stored on-device as drive logs. Never transmitted externally.
+
+DATA STORAGE AND USE
+
+All collected data is stored exclusively on your device.
+No data is transmitted to external servers, shared with third parties,
+or used for advertising purposes.
+
+DATA DELETION
+
+All saved drive data can be deleted by clearing the app's data
+in your device settings.
+
+ADS AND PURCHASES
+
+This app contains no advertisements and no in-app purchases.
+
+CONTACT
+
+For inquiries, please visit our GitHub repository:
+https://github.com/yubun241/GForce</pre>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-privacy -->
+
+  <footer>
+    <p>© 2026 藤井工藝 / FUJII KOUGEI &nbsp;|&nbsp; G FORCE v1.0.0</p>
+    <p style="margin-top:8px;">https://yubun241.github.io/GForce/</p>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+function showLang(lang, el) {
+  document.querySelectorAll('.lang-btn a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.lang-block').forEach(b => b.style.display='none');
+  document.querySelectorAll(`[id^="lang-${lang}"]`).forEach(b => b.style.display='block');
+}
+
+function showTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+
+function copyText(btn) {
+  const pre = btn.parentElement.querySelector('pre');
+  navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'COPIED';
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+}
+</script>
+</body>
+</html>
